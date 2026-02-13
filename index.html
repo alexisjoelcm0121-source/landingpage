@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroLife - Bebidas Hidratantes Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Reset y variables */
+        :root {
+            --primary-color: #00a6ff;
+            --secondary-color: #00ff9d;
+            --dark-color: #1a2639;
+            --light-color: #f4f9ff;
+            --text-color: #333;
+            --whatsapp-color: #25D366;
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Header y Navegación */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .whatsapp-nav {
+            background: var(--whatsapp-color);
+            color: white !important;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .whatsapp-nav:hover {
+            background: #128C7E !important;
+            color: white !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.4s both;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,166,255,0.4);
+        }
+
+        /* Beneficios Section */
+        .benefits {
+            padding: 5rem 2rem;
+            background: var(--light-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark-color);
+        }
+
+        .benefits-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        /* Productos Section */
+        .products {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .products-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .product-button {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: transform 0.3s;
+        }
+
+        /* Testimonios Section */
+        .testimonials {
+            padding: 5rem 2rem;
+            background: var(--gradient);
+            color: white;
+        }
+
+        .testimonials .section-title {
+            color: white;
+        }
+
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+        }
+
+        /* Contacto Section */
+        .contact {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-phone {
+            font-size: 2rem;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: var(--light-color);
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        .whatsapp-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .whatsapp-btn-large {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--whatsapp-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-btn-large:hover {
+            transform: translateY(-3px);
+            background: #128C7E;
+        }
+
+        .qr-code {
+            margin: 2rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            margin: 2rem 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* WhatsApp Flotante */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--whatsapp-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.3);
+            transition: transform 0.3s;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .contact-phone {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">HydroLife</div>
+            <div class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#beneficios">Beneficios</a>
+                <a href="#productos">Productos</a>
+                <a href="#testimonios">Testimonios</a>
+                <a href="#contacto">Contacto</a>
+                <a href="https://wa.me/59398884788?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20bebidas%20hidratantes" 
+                   class="whatsapp-nav" 
+                   target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    +593 988 84788
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Hidratación Inteligente para tu Bienestar</h1>
+            <p>Descubre nuestra línea de bebidas hidratantes diseñadas para mantenerte activo y saludable durante todo el día</p>
+            <a href="https://wa.me/59398884788?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20bebidas%20hidratantes" 
+               class="cta-button" 
+               target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                Consultar por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Beneficios Section -->
+    <section class="benefits" id="beneficios">
+        <h2 class="section-title">¿Por qué elegir HydroLife?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Energía Natural</h3>
+                <p>Formulada con ingredientes naturales que te proporcionan energía sostenida sin efectos secundarios</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-tint"></i></div>
+                <h3>Hidratación Profunda</h3>
+                <p>Tecnología de absorción rápida que hidrata tu cuerpo a nivel celular</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-leaf"></i></div>
+                <h3>Sin Azúcares Añadidos</h3>
+                <p>Endulzada naturalmente, sin calorías vacías ni ingredientes artificiales</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-heartbeat"></i></div>
+                <h3>Electrolitos Esenciales</h3>
+                <p>Balance perfecto de minerales para una recuperación óptima</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos Section -->
+    <section class="products" id="productos">
+        <h2 class="section-title">Nuestras Bebidas</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('https://images.pexels.com/photos/338713/pexels-photo-338713.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2')"></div>
+                <div class="product-info">
+                    <h3>HydroLife Active</h3>
+                    <p>Para deportistas y vida activa. Con electrolitos y vitaminas B</p>
+                    <div class="product-price">$24.99</div>
+                    <a href="https://wa.me/59398884788?text=Hola%2C%20quiero%20comprar%20HydroLife%20Active" 
+                       class="product-button" 
+                       target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        Comprar ahora
+                    </a>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('https://images.pexels.com/photos/1337825/pexels-photo-1337825.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2')"></div>
+                <div class="product-info">
+                    <h3>HydroLife Zero</h3>
+                    <p>Cero azúcar, máximo sabor. Ideal para hidratación diaria</p>
+                    <div class="product-price">$22.99</div>
+                    <a href="https://wa.me/59398884788?text=Hola%2C%20quiero%20comprar%20HydroLife%20Zero" 
+                       class="product-button" 
+                       target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        Comprar ahora
+                    </a>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image" style="background-image: url('https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2')"></div>
+                <div class="product-info">
+                    <h3>HydroLife Recovery</h3>
+                    <p>Recuperación muscular avanzada con aminoácidos</p>
+                    <div class="product-price">$27.99</div>
+                    <a href="https://wa.me/59398884788?text=Hola%2C%20quiero%20comprar%20HydroLife%20Recovery" 
+                       class="product-button" 
+                       target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        Comprar ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios Section -->
+    <section class="testimonials" id="testimonios">
+        <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Desde que uso HydroLife Active, mi rendimiento en el gimnasio ha mejorado notablemente. La recuperación es mucho más rápida."</p>
+                <p class="testimonial-author">- Carlos Mendoza</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Me encanta que no tenga azúcar pero sepa tan bien. Perfecta para hidratarme durante el día sin remordimientos."</p>
+                <p class="testimonial-author">- Ana González</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"El servicio al cliente es excelente. Me asesoraron para elegir la bebida adecuada para mis necesidades."</p>
+                <p class="testimonial-author">- Roberto Sánchez</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section class="contact" id="contacto">
+        <div class="contact-container">
+            <h2 class="section-title">¡Contáctanos!</h2>
+            <p>Estamos disponibles para resolver tus dudas y tomar tu pedido</p>
+            
+            <div class="contact-phone">
+                <i class="fas fa-phone-alt"></i>
+                +593 988 84788
+            </div>
+
+            <div class="whatsapp-buttons">
+                <a href="https://wa.me/59398884788?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20bebidas%20hidratantes" 
+                   class="whatsapp-btn-large" 
+                   target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    Información general
+                </a>
+                <a href="https://wa.me/59398884788?text=Hola%2C%20quiero%20hacer%20un%20pedido" 
+                   class="whatsapp-btn-large" 
+                   target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    Realizar pedido
+                </a>
+                <a href="https://wa.me/59398884788?text=Hola%2C%20tengo%20una%20consulta%20sobre%20mi%20pedido" 
+                   class="whatsapp-btn-large" 
+                   target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    Soporte al cliente
+                </a>
+            </div>
+
+            <div class="qr-code">
+                <p>📱 Escanea para contactar por WhatsApp:</p>
+                <img src="https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=https://wa.me/59398884788&choe=UTF-8" 
+                     alt="Código QR WhatsApp">
+                <p style="margin-top: 1rem; color: #666;">Escanea con tu celular</p>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <p><i class="fas fa-envelope"></i> info@hydrolife.com</p>
+                <p><i class="fas fa-clock"></i> Atención: Lunes a Domingo 24/7</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="logo" style="color: white; -webkit-text-fill-color: white;">HydroLife</div>
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#beneficios">Beneficios</a>
+                <a href="#productos">Productos</a>
+                <a href="#testimonios">Testimonios</a>
+                <a href="#contacto">Contacto</a>
+                <a href="#">Términos y condiciones</a>
+                <a href="#">Política de privacidad</a>
+            </div>
+            <div style="margin: 2rem 0;">
+                <p>Síguenos en redes sociales:</p>
+                <div style="margin-top: 1rem;">
+                    <a href="#" style="color: white; margin: 0 0.5rem;"><i class="fab fa-facebook fa-2x"></i></a>
+                    <a href="#" style="color: white; margin: 0 0.5rem;"><i class="fab fa-instagram fa-2x"></i></a>
+                    <a href="#" style="color: white; margin: 0 0.5rem;"><i class="fab fa-tiktok fa-2x"></i></a>
+                </div>
+            </div>
+            <p style="margin-top: 2rem; opacity: 0.7;">
+                © 2026 HydroLife. Todos los derechos reservados.
+            </p>
+            <p style="margin-top: 0.5rem; opacity: 0.7;">
+                Contacto: +593 988 84788
+            </p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Flotante -->
+    <a href="https://wa.me/59398884788?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20bebidas%20hidratantes" 
+       class="whatsapp-float" 
+       target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Smooth scroll para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Cambiar estilo del header al hacer scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255,255,255,0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.15)';
+            } else {
+                header.style.background = 'rgba(255,255,255,0.95)';
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Animación de aparición para las tarjetas
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.benefit-card, .product-card, .testimonial-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>¿
